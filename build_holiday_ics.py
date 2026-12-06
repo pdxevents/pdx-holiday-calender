@@ -3,7 +3,7 @@ import re
 from datetime import date, datetime, timedelta
 
 OUT = "Portland-Holiday-Events-2026.ics"
-DTSTAMP = "20261123T132512Z"
+DTSTAMP = "20261206T131950Z"
 
 MODA = "Moda Center, 1 N Center Ct St, Portland, OR 97227"
 ALADDIN = "Aladdin Theater, 3017 SE Milwaukie Ave, Portland, OR 97202"
@@ -53,6 +53,9 @@ S_PITTOCK = "https://pittockmansion.org/exhibits/"
 S_OBT_TEMPLE = "https://www.oregonbuddhisttemple.com/craft-fair"
 S_FOODGIFT = "https://pdxparent.com/pdx-holiday-fun/"
 S_SANTACON = "https://allevents.in/portland/portland-santacon-2026-formerly-stumptown-santacon/200029584973401"
+S_WW4 = "https://wweek.com/culture/2026/12/01/get-busy-what-to-do-in-portland-dec-2-8-2026/"
+S_KATU_YULE = "https://katu.com/amnw/am-northwest-lifestyle-health/portland-gay-mens-chorus-swings-into-the-holidays-with-cool-yule"
+S_OPB_HANUKKAH = "https://www.opb.org/article/2026/12/03/oregon-southwest-washington-hanukkah-celebrations/"
 S_FOODGIFT2 = "https://www.thecraftmap.com/fair/37th-annual-holiday-food-gift-festival-nov-13th-15th-hillsboro-or"
 
 
@@ -121,7 +124,16 @@ E = [
     ("2026-12-11", "Fri", "17:00", "21:00", "Crafty Wonderland First Pick Party", OCC, "Timed tickets. Venue is cashless.", S_OCC),
     ("2026-12-11", "Fri", "17:30", "22:00", "Portland Holiday Brew Fest (21+)", SQUARE, "Taps close 9:30 PM.", S_STAY),
     ("2026-12-11", "Fri", "20:00", None, "Christmas with CeCe Winans", SCHNITZ, "", eo("christmas-with-cece-winans/e248398")),
-    ("2026-12-11", "Fri", None, None, "Portland Gay Men's Chorus: Cool Yule opens", NEWMARK, "EverOut lists multiple dates from Dec 11. " + NO_TIME, eo("portland-gay-mens-chorus-presents-cool-yule/e259430")),
+    ("2026-12-11", "Fri", "20:00", None, "Portland Gay Men's Chorus: Cool Yule", NEWMARK, "Also Dec 12 at 8 PM and Dec 13 at 3 PM.", S_KATU_YULE),
+    ("2026-12-12", "Sat", "20:00", None, "Portland Gay Men's Chorus: Cool Yule", NEWMARK, "", S_KATU_YULE),
+    ("2026-12-13", "Sun", "15:00", None, "Portland Gay Men's Chorus: Cool Yule", NEWMARK, "Listed as sold out.", S_KATU_YULE),
+    ("2026-12-06", "Sun", "16:00", None, "Hanukkah Celebration & Menorah at the Square", SQUARE, "Free. Live music, Hanukkah foods and a chocolate gelt drop. OPB also mentions nightly menorah lightings at the Square during the week, without times.", S_OPB_HANUKKAH),
+    ("2026-12-06", "Sun", "16:00", None, "Hanukkah Party (21+) at Congregation Neveh Shalom", "Congregation Neveh Shalom, Portland, OR", "Live music, latkes and vodka.", S_OPB_HANUKKAH),
+    ("2026-12-06", "Sun", "16:00", None, "Carpathian-Pacific Express Klezmer for Hanukkah", "Gresham Arts Plaza, Gresham, OR", "", S_OPB_HANUKKAH),
+    ("2026-12-06", "Sun", "19:00", None, "Havrayya Klezmer for Hanukkah", "Leikam Brewing, Portland, OR", "", S_OPB_HANUKKAH),
+    ("2026-12-10", "Thu", "17:00", None, "Hanukkah Latkes for Families", "Mittleman Jewish Community Center, Portland, OR", "", S_OPB_HANUKKAH),
+    ("2026-12-11", "Fri", None, None, "Hanukkah Dance Party at Leikam Brewing", "Leikam Brewing, Portland, OR", "Live DJs and latkes. Free registration. " + NO_TIME, S_OPB_HANUKKAH),
+    ("2026-12-06", "Sun", "12:00", "16:00", "Holiday Cheer: A Celebration of Oregon Authors", "Oregon Historical Society, 1200 SW Park Ave, Portland, OR", "Free. Includes the Meier & Frank Santaland display and cocoa.", S_WW4),
     ("2026-12-12", "Sat", "10:00", "17:00", "Crafty Wonderland Holiday Market", OCC, "Timed entry. Venue is cashless.", S_OCC),
     ("2026-12-12", "Sat", "12:00", "22:00", "Portland Holiday Brew Fest (21+)", SQUARE, "Taps close 9:30 PM.", S_STAY),
     ("2026-12-12", "Sat", "14:00", None, "Holiday Pops Spectacular (Oregon Symphony)", SCHNITZ, "Also Dec 12 at 7:30 PM and Dec 13 at 2 PM.", S_ORS_POPS),
