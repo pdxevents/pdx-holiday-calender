@@ -3,7 +3,7 @@ import re
 from datetime import date, datetime, timedelta
 
 OUT = "Portland-Holiday-Events-2026.ics"
-DTSTAMP = "20261206T131950Z"
+DTSTAMP = "20261207T131919Z"
 
 MODA = "Moda Center, 1 N Center Ct St, Portland, OR 97227"
 ALADDIN = "Aladdin Theater, 3017 SE Milwaukie Ave, Portland, OR 97202"
@@ -57,6 +57,8 @@ S_WW4 = "https://wweek.com/culture/2026/12/01/get-busy-what-to-do-in-portland-de
 S_KATU_YULE = "https://katu.com/amnw/am-northwest-lifestyle-health/portland-gay-mens-chorus-swings-into-the-holidays-with-cool-yule"
 S_OPB_HANUKKAH = "https://www.opb.org/article/2026/12/03/oregon-southwest-washington-hanukkah-celebrations/"
 S_FOODGIFT2 = "https://www.thecraftmap.com/fair/37th-annual-holiday-food-gift-festival-nov-13th-15th-hillsboro-or"
+S_PYP = "https://portlandyouthphil.org/events/events/65th-annual-concert-at-christmas/1308"
+S_PSU_GARDEN = "https://www.pdx.edu/arts/events/holiday-garden-featuring-chamber-choir-bells-cascades-handbell-choir"
 
 
 def eo(slug):
@@ -181,6 +183,9 @@ E = [
     ("2026-12-11", "Fri", None, None, "Kalani Pe'a: Hawaiian Christmas", "Patricia Reser Center for the Arts, 12625 SW Crescent St, Beaverton, OR 97005", NO_TIME, S_KOA),
     ("2026-12-11", "Fri", None, None, "Yuletide Tea at Newell Pioneer Village", "Newell Pioneer Village", "Also Dec 12. " + NO_TIME, S_KOA),
     ("2026-12-12", "Sat", None, None, "Angels on Wheels Toy Run", PIR, "NW Corvette Association. " + NO_TIME, S_KOA),
+    ("2026-12-11", "Fri", "19:30", "21:30", "Holiday Garden: PSU Chamber Choir & Bells of the Cascades", "First United Methodist Church, 1838 SW Jefferson St, Portland, OR 97201", "$25 general; $10 off for students and seniors.", S_PSU_GARDEN),
+    ("2026-12-19", "Sat", "20:00", "22:00", "Christmas Ships: Meet the Fleet", RIVERPLACE, "Meet the boats after the Lake Oswego parade.", S_SHIPS),
+    ("2026-12-26", "Sat", "19:30", None, "Portland Youth Philharmonic: 65th Annual Concert-at-Christmas", SCHNITZ, "Classical Top Ten.", S_PYP),
     ("2026-12-12", "Sat", None, None, "A Nutcracker Tea opens (Northwest Dance Theatre)", "Portland Community College Performing Arts Center", "Listed Dec 12-20. Showtimes not listed. " + NO_TIME, S_KOA),
 ]
 
