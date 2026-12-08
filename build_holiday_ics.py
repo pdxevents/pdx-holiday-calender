@@ -3,7 +3,7 @@ import re
 from datetime import date, datetime, timedelta
 
 OUT = "Portland-Holiday-Events-2026.ics"
-DTSTAMP = "20261207T131919Z"
+DTSTAMP = "20261208T131900Z"
 
 MODA = "Moda Center, 1 N Center Ct St, Portland, OR 97227"
 ALADDIN = "Aladdin Theater, 3017 SE Milwaukie Ave, Portland, OR 97202"
@@ -184,7 +184,8 @@ E = [
     ("2026-12-11", "Fri", None, None, "Yuletide Tea at Newell Pioneer Village", "Newell Pioneer Village", "Also Dec 12. " + NO_TIME, S_KOA),
     ("2026-12-12", "Sat", None, None, "Angels on Wheels Toy Run", PIR, "NW Corvette Association. " + NO_TIME, S_KOA),
     ("2026-12-11", "Fri", "19:30", "21:30", "Holiday Garden: PSU Chamber Choir & Bells of the Cascades", "First United Methodist Church, 1838 SW Jefferson St, Portland, OR 97201", "$25 general; $10 off for students and seniors.", S_PSU_GARDEN),
-    ("2026-12-19", "Sat", "20:00", "22:00", "Christmas Ships: Meet the Fleet", RIVERPLACE, "Meet the boats after the Lake Oswego parade.", S_SHIPS),
+    ("2026-12-19", "Sat", "20:00", "22:00", "Christmas Ships: Meet the Fleet", RIVERPLACE, "Meet the boats after the Lake Oswego parade. Also Dec 20, 2-4:30 PM.", S_SHIPS),
+    ("2026-12-20", "Sun", "14:00", "16:30", "Christmas Ships: Meet the Fleet", RIVERPLACE, "Open house at RiverPlace before the St. Johns Bridge parade.", S_SHIPS),
     ("2026-12-26", "Sat", "19:30", None, "Portland Youth Philharmonic: 65th Annual Concert-at-Christmas", SCHNITZ, "Classical Top Ten.", S_PYP),
     ("2026-12-12", "Sat", None, None, "A Nutcracker Tea opens (Northwest Dance Theatre)", "Portland Community College Performing Arts Center", "Listed Dec 12-20. Showtimes not listed. " + NO_TIME, S_KOA),
 ]
@@ -196,7 +197,7 @@ SHIPS = [
     ("2026-12-07", "Mon", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Johns Landing/Fremont Bridge. Columbia: Gleason to Washington Shores/Wintler Park."),
     ("2026-12-08", "Tue", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Milwaukie. Columbia: Gleason to I-205/Steamboat Landing/164th Ave."),
     ("2026-12-09", "Wed", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Johns Landing/Fremont Bridge. Columbia: Gleason to North Portland Harbor."),
-    ("2026-12-11", "Fri", "19:00", "21:30", RIVERPLACE, "Willamette: RiverPlace to Milwaukie/Oregon Yacht Club, until 9:30 PM. Columbia: Gleason to Vancouver Waterfront/Hayden Bay, until 9 PM."),
+    ("2026-12-11", "Fri", "19:00", "21:30", RIVERPLACE, "Glow Stick Night. Willamette: RiverPlace to Milwaukie/Oregon Yacht Club, until 9:30 PM. Columbia: Gleason to Vancouver Waterfront/Hayden Bay, until 9 PM."),
     ("2026-12-12", "Sat", "18:00", "20:00", "St. Helens Public Dock, St. Helens, OR", "Combined fleet: St. Helens to Columbia City/Washington shoreline."),
     ("2026-12-13", "Sun", "16:30", "21:00", "JJ Collins Memorial Park, Scappoose, OR", "Combined fleet: Scappoose/Multnomah Channel to Willamette River."),
     ("2026-12-15", "Tue", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Milwaukie. Columbia: Gleason to North Portland Harbor."),
