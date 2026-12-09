@@ -3,7 +3,7 @@ import re
 from datetime import date, datetime, timedelta
 
 OUT = "Portland-Holiday-Events-2026.ics"
-DTSTAMP = "20261208T131900Z"
+DTSTAMP = "20261209T131930Z"
 
 MODA = "Moda Center, 1 N Center Ct St, Portland, OR 97227"
 ALADDIN = "Aladdin Theater, 3017 SE Milwaukie Ave, Portland, OR 97202"
@@ -59,6 +59,12 @@ S_OPB_HANUKKAH = "https://www.opb.org/article/2026/12/03/oregon-southwest-washin
 S_FOODGIFT2 = "https://www.thecraftmap.com/fair/37th-annual-holiday-food-gift-festival-nov-13th-15th-hillsboro-or"
 S_PYP = "https://portlandyouthphil.org/events/events/65th-annual-concert-at-christmas/1308"
 S_PSU_GARDEN = "https://www.pdx.edu/arts/events/holiday-garden-featuring-chamber-choir-bells-cascades-handbell-choir"
+S_PBO_MESSIAH = "https://pbo.org/2026-27-season/handels-messiah-2026"
+S_SCANFAIR_SAT = "https://www.nordicnorthwest.org/event-details/scanfair-2026-2026-12-12-09-00"
+S_SCANFAIR_SUN = "https://www.nordicnorthwest.org/event-details/scanfair-2026-2026-12-13-09-00"
+S_RESER_KALANI = "https://thereser.org/events/kalani-pea-hawaiian-christmas/"
+FIRSTCONG = "Sanctuary Hall at First Congregational, 1126 SW Park Ave, Portland, OR 97205"
+OCC_SCAN = "Oregon Convention Center, 777 NE Martin Luther King Jr Blvd, Portland, OR 97232"
 
 
 def eo(slug):
@@ -141,11 +147,11 @@ E = [
     ("2026-12-12", "Sat", "14:00", None, "Holiday Pops Spectacular (Oregon Symphony)", SCHNITZ, "Also Dec 12 at 7:30 PM and Dec 13 at 2 PM.", S_ORS_POPS),
     ("2026-12-12", "Sat", "19:30", None, "Holiday Pops Spectacular (Oregon Symphony)", SCHNITZ, "", S_ORS_POPS),
     ("2026-12-12", "Sat", "18:00", "20:00", "Christmas on the Campground", "5414 SE Duke St, Portland, OR 97206", "Live Nativity at 6 and 7 PM.", S_TC),
-    ("2026-12-12", "Sat", None, None, "ScanFair Nordic Christmas Market", "Nordic Northwest, Portland, OR", NO_TIME, S_KOA),
+    ("2026-12-12", "Sat", "10:00", "17:00", "ScanFair Nordic Christmas Market", OCC_SCAN, "Also Dec 13, 10 AM-4 PM.", S_SCANFAIR_SAT),
     ("2026-12-13", "Sun", "10:00", "17:00", "Crafty Wonderland Holiday Market", OCC, "Timed entry. Venue is cashless.", S_OCC),
     ("2026-12-13", "Sun", "18:00", "20:00", "Christmas on the Campground", "5414 SE Duke St, Portland, OR 97206", "Live Nativity at 6 and 7 PM.", S_TC),
     ("2026-12-13", "Sun", "14:00", None, "Holiday Pops Spectacular (Oregon Symphony)", SCHNITZ, "", S_ORS_POPS),
-    ("2026-12-13", "Sun", None, None, "ScanFair Nordic Christmas Market", "Nordic Northwest, Portland, OR", NO_TIME, S_KOA),
+    ("2026-12-13", "Sun", "10:00", "16:00", "ScanFair Nordic Christmas Market", OCC_SCAN, "", S_SCANFAIR_SUN),
     ("2026-12-15", "Tue", "18:00", "22:00", "Peacock Lane opens (pedestrian-only)", "SE Peacock Ln, between SE Stark and SE Belmont, Portland, OR 97214", "Lights Dec 15-31, 6-10 PM. One banner on the official site says 11 PM. Pedestrian-only Dec 15 and 16.", S_PEACOCK),
     ("2026-12-15", "Tue", "20:00", None, "JD McPherson: SOCKS Rock N' Roll Christmas", ALADDIN, "", eo("jd-mcpherson-socks-a-rock-n-roll-christmas-tour/e256196")),
     ("2026-12-16", "Wed", "18:00", "22:00", "Peacock Lane (pedestrian-only)", "SE Peacock Ln, between SE Stark and SE Belmont, Portland, OR 97214", "", S_PEACOCK),
@@ -179,8 +185,11 @@ E = [
     ("2026-12-05", "Sat", None, None, "Santa Sing-Along at Broadway Rose", "Broadway Rose Theatre Company", NO_TIME, S_KOA),
     ("2026-12-05", "Sat", None, None, "Candlelight Tour at Newell Pioneer Village", "Newell Pioneer Village", NO_TIME, S_KOA),
     ("2026-12-06", "Sun", None, None, "Happy Valley Tree Lighting Ceremony", "Happy Valley City Hall, Happy Valley, OR", NO_TIME, S_KOA),
-    ("2026-12-10", "Thu", None, None, "Handel's Messiah opens (Portland Baroque Orchestra)", "Portland, OR", "Listed Dec 10-13. Concert venue and showtimes not listed. " + NO_TIME, S_KOA),
-    ("2026-12-11", "Fri", None, None, "Kalani Pe'a: Hawaiian Christmas", "Patricia Reser Center for the Arts, 12625 SW Crescent St, Beaverton, OR 97005", NO_TIME, S_KOA),
+    ("2026-12-10", "Thu", "19:00", None, "Handel's Messiah: Highlights (Portland Baroque Orchestra)", FIRSTCONG, "Ticket link labeled Highlights. Pre-concert talk one hour before. Also Dec 11 at 7 PM, Dec 12 and 13 at 3 PM.", S_PBO_MESSIAH),
+    ("2026-12-11", "Fri", "19:00", None, "Handel's Messiah (Portland Baroque Orchestra)", FIRSTCONG, "Pre-concert talk one hour before.", S_PBO_MESSIAH),
+    ("2026-12-12", "Sat", "15:00", None, "Handel's Messiah (Portland Baroque Orchestra)", FIRSTCONG, "Pre-concert talk one hour before.", S_PBO_MESSIAH),
+    ("2026-12-13", "Sun", "15:00", None, "Handel's Messiah (Portland Baroque Orchestra)", FIRSTCONG, "Pre-concert talk one hour before.", S_PBO_MESSIAH),
+    ("2026-12-11", "Fri", "19:30", None, "Kalani Pe'a: Hawaiian Christmas", "Patricia Reser Center for the Arts, 12625 SW Crescent St, Beaverton, OR 97005", "$47.50-$78.50.", S_RESER_KALANI),
     ("2026-12-11", "Fri", None, None, "Yuletide Tea at Newell Pioneer Village", "Newell Pioneer Village", "Also Dec 12. " + NO_TIME, S_KOA),
     ("2026-12-12", "Sat", None, None, "Angels on Wheels Toy Run", PIR, "NW Corvette Association. " + NO_TIME, S_KOA),
     ("2026-12-11", "Fri", "19:30", "21:30", "Holiday Garden: PSU Chamber Choir & Bells of the Cascades", "First United Methodist Church, 1838 SW Jefferson St, Portland, OR 97201", "$25 general; $10 off for students and seniors.", S_PSU_GARDEN),
