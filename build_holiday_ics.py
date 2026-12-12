@@ -3,7 +3,7 @@ import re
 from datetime import date, datetime, timedelta
 
 OUT = "Portland-Holiday-Events-2026.ics"
-DTSTAMP = "20261209T131930Z"
+DTSTAMP = "20261212T131927Z"
 
 MODA = "Moda Center, 1 N Center Ct St, Portland, OR 97227"
 ALADDIN = "Aladdin Theater, 3017 SE Milwaukie Ave, Portland, OR 97202"
@@ -63,6 +63,7 @@ S_PBO_MESSIAH = "https://pbo.org/2026-27-season/handels-messiah-2026"
 S_SCANFAIR_SAT = "https://www.nordicnorthwest.org/event-details/scanfair-2026-2026-12-12-09-00"
 S_SCANFAIR_SUN = "https://www.nordicnorthwest.org/event-details/scanfair-2026-2026-12-13-09-00"
 S_RESER_KALANI = "https://thereser.org/events/kalani-pea-hawaiian-christmas/"
+S_WW5 = "https://wweek.com/culture/2026/12/08/get-busy-what-to-do-in-portland-dec-915-2026/"
 FIRSTCONG = "Sanctuary Hall at First Congregational, 1126 SW Park Ave, Portland, OR 97205"
 OCC_SCAN = "Oregon Convention Center, 777 NE Martin Luther King Jr Blvd, Portland, OR 97232"
 
@@ -88,7 +89,7 @@ E = [
     ("2026-11-14", "Sat", "16:00", "17:00", "Misfit Toys Puppet Show", MISFIT, "Free; reserve online. With North Pole Studio.", S_WW2),
     ("2026-11-14", "Sat", "09:00", "15:00", "Oregon Buddhist Temple Holiday Craft Fair", "Oregon Buddhist Temple, 3720 SE 34th Ave, Portland, OR 97202", "11th annual. Free entry.", S_OBT_TEMPLE),
     ("2026-11-15", "Sun", None, None, "ZooLights Member Preview Night", ZOO, "Oregon Zoo members. " + NO_TIME, S_ZOO_LIGHTS),
-    ("2026-11-16", "Mon", None, None, "Pittock Mansion: Home for the Holidays opens", "Pittock Mansion, 3229 NW Pittock Dr, Portland, OR 97210", "Holidays from Around the World, through Jan 10, 2027. Closed Thanksgiving, Christmas Day and New Year's Day. " + NO_TIME, S_PITTOCK),
+    ("2026-11-16", "Mon", None, None, "Pittock Mansion: Home for the Holidays opens", "Pittock Mansion, 3229 NW Pittock Dr, Portland, OR 97210", "Holidays from Around the World, through Jan 10, 2027. Closed Thanksgiving, Christmas Day and New Year's Day. Stay Portland lists 9 AM-4 PM (Tuesdays noon-4 PM), last entry 3:30 PM; timed tickets recommended. The mansion's own page could not be checked.", S_PITTOCK),
     ("2026-11-16", "Mon", "16:30", "20:30", "ZooLights Sensory Friendly Night", ZOO, "$13-$22. Tickets through the zoo shop.", S_ZOO_SENSORY),
     ("2026-11-19", "Thu", "18:45", None, "Die Hard: The Musical Parody (Funhouse Lounge)", "The Foster Theater, 5444 SE Foster Rd, Portland, OR", "Holiday parody show. 6:45 PM Thu-Sat and 2 PM Sun through Nov 29. $45-$55, all ages. The production moves back to Funhouse Lounge in December.", S_WW3),
     ("2026-11-20", "Fri", "10:00", "18:00", "Plucky Maidens Holiday Fest", "Oaks Park Dance Pavilion, 7805 SE Oaks Park Way, Portland, OR 97202", "Free.", eo("plucky-maidens-holiday-fest/e262024")),
@@ -159,7 +160,7 @@ E = [
     ("2026-12-17", "Thu", "19:30", None, "Holiday Brass (Oregon Symphony)", "Rose Auditorium, South Salem High School, Salem, OR", "In Salem, per the Oregon Symphony. EverOut listed the Schnitzer in Portland.", S_ORS_BRASS),
     ("2026-12-18", "Fri", "16:00", "23:00", "Portland Night Market (Dec 18-19)", "100 SE Alder St, Portland, OR", "Listed as 4-11 PM. Hours can differ by day.", S_STAY2),
     ("2026-12-19", "Sat", "19:30", None, "Snow Bar Chorale", REVHALL, "", eo("snow-bar-chorale/e250926")),
-    ("2026-12-19", "Sat", None, None, "Portland Saturday Market final day of 2026", "Portland Saturday Market, 2 SW Naito Pkwy, Portland, OR", NO_TIME, S_STAY),
+    ("2026-12-19", "Sat", "10:00", "17:00", "Portland Saturday Market final day of 2026", "Portland Saturday Market, 2 SW Naito Pkwy, Portland, OR", "Free.", S_STAY),
     ("2026-12-19", "Sat", "13:30", "15:00", "35th Annual Tuba Christmas Concert", SQUARE, "Free.", S_TUBA),
     ("2026-12-19", "Sat", "16:00", "23:00", "Portland SantaCon (formerly Stumptown SantaCon)", "Ankeny Alley, Portland, OR", "Wristband pickup at the Ankeny Alley street closure 2-10 PM. Wristbands get entry to participating bars 4-11 PM. From an event listing; the organizer site (portlandsantacon.com) could not be checked.", S_SANTACON),
     ("2026-12-19", "Sat", "19:30", None, "Home Alone in Concert (Oregon Symphony)", SCHNITZ, "Film with the score played live. Also Dec 20 at 2 PM.", S_ORS_HOME),
@@ -196,6 +197,9 @@ E = [
     ("2026-12-19", "Sat", "20:00", "22:00", "Christmas Ships: Meet the Fleet", RIVERPLACE, "Meet the boats after the Lake Oswego parade. Also Dec 20, 2-4:30 PM.", S_SHIPS),
     ("2026-12-20", "Sun", "14:00", "16:30", "Christmas Ships: Meet the Fleet", RIVERPLACE, "Open house at RiverPlace before the St. Johns Bridge parade.", S_SHIPS),
     ("2026-12-26", "Sat", "19:30", None, "Portland Youth Philharmonic: 65th Annual Concert-at-Christmas", SCHNITZ, "Classical Top Ten.", S_PYP),
+    ("2026-12-12", "Sat", "13:00", None, "Midwinter Revels: Bread & Roses opens", "Scottish Rite Center, 709 SW 15th Ave, Portland, OR", "Dec 12-13 and 18-20. Stay Portland lists Fri 7:30 PM, Sat 1 and 7:30 PM, Sun 1 PM. Organizer page (https://portlandrevels.org/mwr-2026-bread-roses/) could not be checked, so confirm times there.", S_STAY),
+    ("2026-12-13", "Sun", "10:00", "16:00", "Doug Fir Day at World Forestry Center", "World Forestry Center, 4033 SW Canyon Rd, Portland, OR", "DIY ornaments and a wreath workshop. Free; $5 for the wreath workshop.", S_WW5),
+    ("2026-12-18", "Fri", "18:00", "20:00", "12th Annual Great Figgy Pudding Caroling Competition", SQUARE, "From the Stay Portland guide; the Square's event page (https://www.thesquarepdx.org/event/12th-annual-great-figgy-pudding-caroling-competition/) could not be checked.", S_STAY),
     ("2026-12-12", "Sat", None, None, "A Nutcracker Tea opens (Northwest Dance Theatre)", "Portland Community College Performing Arts Center", "Listed Dec 12-20. Showtimes not listed. " + NO_TIME, S_KOA),
 ]
 
