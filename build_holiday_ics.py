@@ -3,7 +3,7 @@ import re
 from datetime import date, datetime, timedelta
 
 OUT = "Portland-Holiday-Events-2026.ics"
-DTSTAMP = "20261212T131927Z"
+DTSTAMP = "20261215T132756Z"
 
 MODA = "Moda Center, 1 N Center Ct St, Portland, OR 97227"
 ALADDIN = "Aladdin Theater, 3017 SE Milwaukie Ave, Portland, OR 97202"
@@ -64,6 +64,28 @@ S_SCANFAIR_SAT = "https://www.nordicnorthwest.org/event-details/scanfair-2026-20
 S_SCANFAIR_SUN = "https://www.nordicnorthwest.org/event-details/scanfair-2026-2026-12-13-09-00"
 S_RESER_KALANI = "https://thereser.org/events/kalani-pea-hawaiian-christmas/"
 S_WW5 = "https://wweek.com/culture/2026/12/08/get-busy-what-to-do-in-portland-dec-915-2026/"
+S_NYE = "https://www.thesquarepdx.org/event/new-years-eve-downtown-presented-by-boeing-live-drones-dancing-and-fun-in-the-square/"
+S_STORYBOOK = "https://www.obt.org/event/storybook-nutcracker-2026-27/"
+S_RESER_MEYER = "https://thereser.org/events/aaron-meyer-rock-the-holidays/"
+S_RESER_WATSON = "https://thereser.org/events/cedric-watson-creole-christmas/"
+S_RESER_KIDS = "https://thereser.org/events/kids-new-years-eve/"
+S_KWANZAA = "https://beavertonvalleytimes.com/2026/12/10/beaverton-kwanzaa-celebration-on-tap-for-thprd-rec-center/"
+S_BING = "https://pdxparent.com/event-single/bing-in-the-new-year-in-milwaukie/"
+S_VOICES = "https://www.travelportland.com/event/690b9bfa63d2175e955e46b4"
+S_NOBHILL = "https://www.travelportland.com/event/6ae5595fe47c165ce7342ecf/"
+S_CANDLE = "https://www.travelportland.com/event/6acd58f5139c123b2068e173/"
+S_SQ_PERF = "https://www.travelportland.com/event/6aec744872a5a09b48495cc7/"
+S_CAROL = "https://portlandplayhouse.org/shows-events/acc26/"
+S_BB = "https://bagnbaggage.org/event/every-christmas-story-ever-told-and-then-some/2026-12-19/"
+S_HART = "https://www.downtownhillsboro.org/connections/23363-hillsboro-artists-regional-theatre-hart/events/2026/12/11/609986/the-four-old-broads-christmas-extravaganza-at-hart-3/"
+S_TRIB = "https://portlandtribune.com/2026/12/14/rock-violins-and-a-snowman-scavenger-hunt/"
+S_SILVER = "https://www.broadwayrose.org/silver-belles"
+S_PITTOCK_VISIT = "https://pittockmansion.org/visit/"
+RESER = "Patricia Reser Center for the Arts, 12625 SW Crescent St, Beaverton, OR 97005"
+VAULT = "The Vault Theater, 350 E Main St, Hillsboro, OR"
+NOBHILL = "Nob Hill Christmas + Santaland, 2034 NW 26th Ave, Portland, OR 97210"
+OLDCHURCH = "The Old Church Concert Hall, 1422 SW 11th Ave, Portland, OR 97201"
+ROSECITY = "Rose City Park United Methodist Church, 5830 NE Alameda St, Portland, OR 97213"
 FIRSTCONG = "Sanctuary Hall at First Congregational, 1126 SW Park Ave, Portland, OR 97205"
 OCC_SCAN = "Oregon Convention Center, 777 NE Martin Luther King Jr Blvd, Portland, OR 97232"
 
@@ -89,7 +111,7 @@ E = [
     ("2026-11-14", "Sat", "16:00", "17:00", "Misfit Toys Puppet Show", MISFIT, "Free; reserve online. With North Pole Studio.", S_WW2),
     ("2026-11-14", "Sat", "09:00", "15:00", "Oregon Buddhist Temple Holiday Craft Fair", "Oregon Buddhist Temple, 3720 SE 34th Ave, Portland, OR 97202", "11th annual. Free entry.", S_OBT_TEMPLE),
     ("2026-11-15", "Sun", None, None, "ZooLights Member Preview Night", ZOO, "Oregon Zoo members. " + NO_TIME, S_ZOO_LIGHTS),
-    ("2026-11-16", "Mon", None, None, "Pittock Mansion: Home for the Holidays opens", "Pittock Mansion, 3229 NW Pittock Dr, Portland, OR 97210", "Holidays from Around the World, through Jan 10, 2027. Closed Thanksgiving, Christmas Day and New Year's Day. Stay Portland lists 9 AM-4 PM (Tuesdays noon-4 PM), last entry 3:30 PM; timed tickets recommended. The mansion's own page could not be checked.", S_PITTOCK),
+    ("2026-11-16", "Mon", None, None, "Pittock Mansion: Home for the Holidays opens", "Pittock Mansion, 3229 NW Pittock Dr, Portland, OR 97210", "Holidays from Around the World, through Jan 10, 2027. Closed Thanksgiving, Christmas Day and New Year's Day. Open 9 AM-4 PM (Tuesdays noon-4 PM), last entry 3:30 PM. Adults $18, seniors and students $16, youth 6-18 $15, under 6 free. Hours and prices: " + S_PITTOCK_VISIT, S_PITTOCK),
     ("2026-11-16", "Mon", "16:30", "20:30", "ZooLights Sensory Friendly Night", ZOO, "$13-$22. Tickets through the zoo shop.", S_ZOO_SENSORY),
     ("2026-11-19", "Thu", "18:45", None, "Die Hard: The Musical Parody (Funhouse Lounge)", "The Foster Theater, 5444 SE Foster Rd, Portland, OR", "Holiday parody show. 6:45 PM Thu-Sat and 2 PM Sun through Nov 29. $45-$55, all ages. The production moves back to Funhouse Lounge in December.", S_WW3),
     ("2026-11-20", "Fri", "10:00", "18:00", "Plucky Maidens Holiday Fest", "Oaks Park Dance Pavilion, 7805 SE Oaks Park Way, Portland, OR 97202", "Free.", eo("plucky-maidens-holiday-fest/e262024")),
@@ -122,7 +144,7 @@ E = [
     ("2026-12-05", "Sat", "14:00", None, "The Nutcracker opens (Oregon Ballet Theatre)", KELLER,
      "All shows: Dec 5 2 & 7:30; Dec 6 2; Dec 11 7:30; Dec 12 2 & 7:30; Dec 13 2; Dec 19 2 & 7:30; Dec 20 2 & 7:30; Dec 21 2 & 7:30; Dec 22 2 & 7:30; Dec 23 2 & 7:30; Dec 24 noon.", S_OBT),
     ("2026-12-05", "Sat", "20:00", None, "Matt Rogers: This Time It's Really Christmas", ALADDIN, "", eo("matt-rogers-this-time-its-really-christmas-tour/e255433")),
-    ("2026-12-05", "Sat", None, None, "Portland Bazaar opens", BAZAAR, "Dec 5-6, 12-13, 19-20. Preview hour at 10 AM on Dec 5. " + NO_TIME, S_STAY2),
+    ("2026-12-05", "Sat", "11:00", "16:00", "Portland Bazaar opens", BAZAAR, "Dec 5-6, 12-13, 19-20, 11 AM-4 PM. Preview hour at 10 AM on Dec 5.", S_TRIB),
     ("2026-12-05", "Sat", None, None, "Breakfast With Santa at Edgefield", "McMenamins Edgefield, 2126 SW Halsey St, Troutdale, OR 97060", "Also Dec 6. " + NO_TIME, eo("breakfast-with-santa/e260146")),
     ("2026-12-05", "Sat", "19:30", None, "Gospel Christmas (Oregon Symphony)", SCHNITZ, "Oregon Symphony lists 7:30 PM. A ticket reseller lists 7 PM. Also Dec 6 at 4 PM.", S_ORS_GOSPEL),
     ("2026-12-06", "Sun", "16:00", None, "Gospel Christmas (Oregon Symphony)", SCHNITZ, "", S_AC_GOSPEL),
@@ -163,18 +185,18 @@ E = [
     ("2026-12-19", "Sat", "10:00", "17:00", "Portland Saturday Market final day of 2026", "Portland Saturday Market, 2 SW Naito Pkwy, Portland, OR", "Free.", S_STAY),
     ("2026-12-19", "Sat", "13:30", "15:00", "35th Annual Tuba Christmas Concert", SQUARE, "Free.", S_TUBA),
     ("2026-12-19", "Sat", "16:00", "23:00", "Portland SantaCon (formerly Stumptown SantaCon)", "Ankeny Alley, Portland, OR", "Wristband pickup at the Ankeny Alley street closure 2-10 PM. Wristbands get entry to participating bars 4-11 PM. From an event listing; the organizer site (portlandsantacon.com) could not be checked.", S_SANTACON),
-    ("2026-12-19", "Sat", "19:30", None, "Home Alone in Concert (Oregon Symphony)", SCHNITZ, "Film with the score played live. Also Dec 20 at 2 PM.", S_ORS_HOME),
+    ("2026-12-19", "Sat", "19:30", None, "Home Alone in Concert (Oregon Symphony)", SCHNITZ, "Film with the score played live. Also Dec 19 at 2 PM and Dec 20 at 2 PM.", S_ORS_HOME),
     ("2026-12-20", "Sun", "14:00", None, "Home Alone in Concert (Oregon Symphony)", SCHNITZ, "Film with the score played live.", S_ORS_HOME),
     ("2026-12-30", "Wed", "19:30", None, "New Year's Eve with Beethoven's Ninth (Oregon Symphony)", SCHNITZ, "Also Dec 31 at 7:30 PM.", S_ORS_NINTH),
     ("2026-12-31", "Thu", "19:30", None, "New Year's Eve with Beethoven's Ninth (Oregon Symphony)", SCHNITZ, "", S_ORS_NINTH),
     ("2026-12-30", "Wed", "19:30", None, "A Magical Cirque Christmas", KELLER, "", eo("a-magical-cirque-christmas/e249545")),
-    ("2026-11-25", "Wed", None, None, "The Silver Belles opens (Broadway Rose)", "Broadway Rose Theatre Company", "Listed Nov 25-Dec 20. Showtimes not listed. " + NO_TIME, S_KOA),
+    ("2026-11-25", "Wed", "19:30", None, "The Silver Belles opens (Broadway Rose)", "Broadway Rose New Stage, 12850 SW Grant Ave, Tigard, OR 97223", "Nov 25-Dec 20. Broadway Rose says the production is sold out, including every show Dec 16-20.", S_SILVER),
     ("2026-11-27", "Fri", None, None, "Rotary Tree Lighting", "Esther Short Park & Vancouver Waterfront, Vancouver, WA", NO_TIME, S_KOA),
     ("2026-11-27", "Fri", None, None, "62nd Annual Tree Lighting Festival", "Millennium Plaza Park", NO_TIME, S_KOA),
     ("2026-11-27", "Fri", None, None, "Portland European Bazaar", BAZAAR, NO_TIME, S_KOA),
     ("2026-11-28", "Sat", None, None, "Portland European Bazaar", BAZAAR, NO_TIME, S_KOA),
     ("2026-11-28", "Sat", None, None, "Cinnamon Bear Breakfast Cruise begins", "Portland Spirit, Salmon Street Springs Dock, Portland, OR", "Listed Nov 28-Dec 27. Sailing dates not listed. " + NO_TIME, S_KOA),
-    ("2026-11-29", "Sun", None, None, "Winter Village at Orenco Station opens", "Jerry Willey Plaza, Orenco Station", "Listed through Jan 10, 2027. " + NO_TIME, S_KOA),
+    ("2026-11-29", "Sun", None, None, "Winter Village at Orenco Station opens", "Jerry Willey Plaza, 943 NE Orenco Station Loop, Hillsboro, OR", "Outdoor ice rink with daily public skate sessions through Jan 10, 2027. Closed Dec 24, Dec 25 and Jan 1. Tickets from $19. " + NO_TIME, S_TRIB),
     ("2026-12-02", "Wed", None, None, "Bethany Village Tree Lighting & Holiday Market", "4720 NW Bethany Blvd, Portland, OR", NO_TIME, S_KOA),
     ("2026-12-02", "Wed", None, None, "Tomaseen Foley's A Celtic Christmas", "Patricia Reser Center for the Arts, 12625 SW Crescent St, Beaverton, OR 97005", NO_TIME, S_KOA),
     ("2026-12-03", "Thu", None, None, "Wilsonville Community Tree Lighting", "Town Center Park, Wilsonville, OR", NO_TIME, S_KOA),
@@ -201,6 +223,39 @@ E = [
     ("2026-12-13", "Sun", "10:00", "16:00", "Doug Fir Day at World Forestry Center", "World Forestry Center, 4033 SW Canyon Rd, Portland, OR", "DIY ornaments and a wreath workshop. Free; $5 for the wreath workshop.", S_WW5),
     ("2026-12-18", "Fri", "18:00", "20:00", "12th Annual Great Figgy Pudding Caroling Competition", SQUARE, "From the Stay Portland guide; the Square's event page (https://www.thesquarepdx.org/event/12th-annual-great-figgy-pudding-caroling-competition/) could not be checked.", S_STAY),
     ("2026-12-12", "Sat", None, None, "A Nutcracker Tea opens (Northwest Dance Theatre)", "Portland Community College Performing Arts Center", "Listed Dec 12-20. Showtimes not listed. " + NO_TIME, S_KOA),
+    ("2026-12-19", "Sat", "14:00", None, "Home Alone in Concert (Oregon Symphony, matinee)", SCHNITZ, "Film with the score played live.", S_ORS_HOME),
+    ("2026-12-19", "Sat", "11:00", "16:00", "Portland Bazaar", BAZAAR, "Also Dec 20.", S_TRIB),
+    ("2026-12-20", "Sun", "11:00", "16:00", "Portland Bazaar", BAZAAR, "Final day.", S_TRIB),
+    ("2026-12-31", "Thu", "20:00", "24:30", "New Year's Eve Downtown", SQUARE, "Free. Drone shows at 9 PM and 11:50 PM, weather permitting. Ends 12:30 AM.", S_NYE),
+    ("2026-12-31", "Thu", "18:00", "21:00", "Bing in the New Year", "Milwaukie Farmers Market, 10723 SE Main St, Milwaukie, OR 97222", "Free. A 7-foot lighted cherry drops at 9 PM.", S_BING),
+    ("2026-12-31", "Thu", "11:00", None, "Kids' New Year's Eve with Jessa Campbell and the Saplings", RESER, "$6-$20. Children must come with an adult.", S_RESER_KIDS),
+    ("2026-12-23", "Wed", "10:30", "11:20", "Storybook Nutcracker (Oregon Ballet Theatre)", KELLER, "Sensory-friendly performance, about 50 minutes.", S_STORYBOOK),
+    ("2026-12-18", "Fri", "19:30", None, "Aaron Meyer: Rock the Holidays", RESER, "$45-$55. Also Dec 19 at 2 PM.", S_RESER_MEYER),
+    ("2026-12-19", "Sat", "14:00", None, "Aaron Meyer: Rock the Holidays", RESER, "$45-$55.", S_RESER_MEYER),
+    ("2026-12-20", "Sun", "19:00", None, "Cedric Watson: Creole Christmas", RESER, "$35-$45.", S_RESER_WATSON),
+    ("2026-12-19", "Sat", "17:00", "20:00", "Joyous Kwanzaa Celebration", "Tualatin Hills Athletic Center, 15707 SW Walker Rd, Beaverton, OR 97006", "Free. Sixth annual, from the Beaverton Black People's Union.", S_KWANZAA),
+    ("2026-12-19", "Sat", "15:00", None, "Voices of Winter: Peace on Earth (Northwest Vocal Arts)", ROSECITY, "Also Dec 20 at 7 PM.", S_VOICES),
+    ("2026-12-20", "Sun", "19:00", None, "Voices of Winter: Peace on Earth (Northwest Vocal Arts)", ROSECITY, "", S_VOICES),
+    ("2026-12-19", "Sat", "10:00", "15:00", "Santa Land at Nob Hill", NOBHILL, "Free entry. Santa photos $20. Also Dec 20.", S_NOBHILL),
+    ("2026-12-20", "Sun", "10:00", "15:00", "Santa Land at Nob Hill", NOBHILL, "Free entry. Santa photos $20. Final day.", S_NOBHILL),
+    ("2026-12-26", "Sat", "18:30", "20:30", "Candlelight: Christmas Classics", OLDCHURCH, "From $44. Tribute concert. Second show at 8:45 PM.", S_CANDLE),
+    ("2026-12-26", "Sat", "20:45", "22:00", "Candlelight: Christmas Classics (late show)", OLDCHURCH, "From $44. Tribute concert.", S_CANDLE),
+    ("2026-11-22", "Sun", None, None, "A Christmas Carol opens (Portland Playhouse)", "Portland Playhouse, 602 NE Prescott St, Portland, OR 97211", "Tuesday-Sunday through Dec 31. Tickets from $5. " + NO_TIME, S_CAROL),
+    ("2026-12-18", "Fri", "19:30", "22:00", "The Four Old Broads Christmas Extravaganza (HART)", "Hillsboro Artists' Regional Theatre, 185 SE Washington St, Hillsboro, OR 97123", "$5-$25. Select dates through Dec 20; check for other showtimes.", S_HART),
+    ("2026-12-18", "Fri", "18:00", "19:30", "Santa in Sandy", "Meinig Park, 17670 Meinig Ave, Sandy, OR", "Part of Sandy Winterfest, which runs through Jan 3.", S_TRIB),
+    ("2026-12-19", "Sat", "16:30", "20:00", "Sandy Winterfest Holiday Market", "Meinig Park, 17670 Meinig Ave, Sandy, OR", "", S_TRIB),
+    ("2026-12-18", "Fri", "17:00", "21:00", "Winter Fair and Holiday Market", "Clackamas County Fairgrounds, Canby, OR", "Tickets are for a specific night. Also Dec 19.", S_TRIB),
+    ("2026-12-19", "Sat", "17:00", "21:00", "Winter Fair and Holiday Market", "Clackamas County Fairgrounds, Canby, OR", "Tickets are for a specific night. Final night.", S_TRIB),
+    ("2026-12-17", "Thu", "19:30", "21:30", "Every Christmas Story Ever Told (Bag&Baggage)", VAULT, "$30.", S_BB),
+    ("2026-12-18", "Fri", "19:30", "21:30", "Every Christmas Story Ever Told (Bag&Baggage)", VAULT, "$30.", S_BB),
+    ("2026-12-19", "Sat", "19:30", "21:30", "Every Christmas Story Ever Told (Bag&Baggage)", VAULT, "$30.", S_BB),
+    ("2026-12-20", "Sun", "14:00", "16:00", "Every Christmas Story Ever Told (Bag&Baggage)", VAULT, "$30.", S_BB),
+    ("2026-12-17", "Thu", "12:00", None, "Holiday Performances at the Square", SQUARE, "Free concert. End time not listed.", S_SQ_PERF),
+    ("2026-12-17", "Thu", "17:00", None, "Holiday Performances at the Square", SQUARE, "Free concert. End time not listed.", S_SQ_PERF),
+    ("2026-12-20", "Sun", "12:00", None, "Holiday Performances at the Square", SQUARE, "Free concert. End time not listed.", S_SQ_PERF),
+    ("2026-12-21", "Mon", "17:00", None, "Holiday Performances at the Square", SQUARE, "Free concert. End time not listed.", S_SQ_PERF),
+    ("2026-12-22", "Tue", "12:00", None, "Holiday Performances at the Square", SQUARE, "Free concert. End time not listed.", S_SQ_PERF),
+    ("2026-12-23", "Wed", "12:00", None, "Holiday Performances at the Square", SQUARE, "Free concert. End time not listed.", S_SQ_PERF),
 ]
 
 SHIPS = [
@@ -216,7 +271,7 @@ SHIPS = [
     ("2026-12-15", "Tue", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Milwaukie. Columbia: Gleason to North Portland Harbor."),
     ("2026-12-16", "Wed", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Johns Landing/Fremont Bridge. Columbia: Gleason to Vancouver Waterfront/Hayden Bay."),
     ("2026-12-17", "Thu", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Milwaukie. Columbia: Gleason to I-205/Steamboat Landing/164th Ave, until 8 PM."),
-    ("2026-12-18", "Fri", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Johns Landing/Fremont Bridge. Columbia: Gleason to Washington Shores/Wintler Park."),
+    ("2026-12-18", "Fri", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Johns Landing/Fremont Bridge. Columbia: Gleason to Lieser Point/Vancouver Waterfront. $5 parking at Gleason."),
     ("2026-12-19", "Sat", "16:30", "20:00", RIVERPLACE, "Combined fleet: RiverPlace to Lake Oswego."),
     ("2026-12-20", "Sun", "17:00", "19:00", RIVERPLACE, "Combined fleet: RiverPlace to St. Johns Bridge/Cathedral Park."),
 ]
@@ -268,7 +323,11 @@ for day, wk, start, end, title, loc, notes, src in E:
     L += ["BEGIN:VEVENT", f"UID:{uid}@portland-holiday-2026", f"DTSTAMP:{DTSTAMP}"]
     if start:
         s = datetime.fromisoformat(f"{day}T{start}")
-        en = datetime.fromisoformat(f"{day}T{end}") if end else s + timedelta(hours=2)
+        if end:  # hours past 24 mean after midnight, e.g. "24:30" is 12:30 AM the next day
+            h, m = map(int, end.split(":"))
+            en = datetime.fromisoformat(day) + timedelta(hours=h, minutes=m)
+        else:
+            en = s + timedelta(hours=2)
         assert en > s, title
         L += [f"DTSTART;TZID=America/Los_Angeles:{s:%Y%m%dT%H%M%S}",
               f"DTEND;TZID=America/Los_Angeles:{en:%Y%m%dT%H%M%S}"]
