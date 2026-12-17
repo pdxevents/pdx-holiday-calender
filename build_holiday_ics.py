@@ -3,7 +3,7 @@ import re
 from datetime import date, datetime, timedelta
 
 OUT = "Portland-Holiday-Events-2026.ics"
-DTSTAMP = "20261216T133125Z"
+DTSTAMP = "20261217T133346Z"
 
 MODA = "Moda Center, 1 N Center Ct St, Portland, OR 97227"
 ALADDIN = "Aladdin Theater, 3017 SE Milwaukie Ave, Portland, OR 97202"
@@ -91,6 +91,29 @@ S_Y2K = "https://www.mcmenamins.com/events/278503-2000s-new-years-eve-y2k-ball"
 S_EAGLE = "https://www.eagleportland.com/events/new-years-eve-2026"
 S_PDXE = "https://www.pdx-events.com/holidays/"
 S_PDXE_NYE = "https://www.pdx-events.com/new-years-eve/"
+S_LANSU = "https://lansugarden.org/"
+S_REINDEER = "https://www.rockwoodmarkethall.com/events/reindeer-in-rockwood-2026"
+S_ESTACADA = "https://estacadanews.com/2026/12/16/bulletin-board-dec-16-2026/"
+S_CDNUT = "https://vdausa.org/event/sensory-friendly-nutcracker-presented-by-columbia-dance/"
+S_HILLS = "https://washougalmx.ticketspice.com/holidays-in-the-hills-2026"
+S_OMSI = "https://omsi.edu/exhibits/planetarium/"
+S_PAM = "https://portlandartmuseum.org/event/white-christmas-sing-a-long-1954/"
+S_STUMPSOUL = "https://albertarosetheatre.com/event/stumptown-soul-holiday-spectacular-3/alberta-rose-theatre/portland-oregon/"
+S_BENRICE = "https://events.extrachill.com/events/ben-rices-christmas-guitar-summit"
+S_CAROLS = "https://feverup.com/m/652175"
+S_SINGMESSIAH = "https://www.eventbrite.com/e/sing-along-messiah-2026-tickets-2002484403757"
+S_SOLSTICE = "https://thatoregonlife.com/events/winter-solstice-celebration-butterchurch-smorkyrka-with-scandi-dance-lessons-and-a-winter-song-circle/"
+S_SHIPS_PDF = "https://static1.squarespace.com/static/682cc0abd9177331b7fdee13/t/69838ada27a8317baa937dca/1770228443014/2026+Columbia+download+schedule.pdf"
+S_MERC_YIR = "https://www.portlandmercury.com/year-in-review-2026/do-this-do-that-december-2026-january-2027/"
+S_POWWOW = "https://pdxparent.com/event-single/native-american-new-years-eve-sobriety-powwow/"
+S_CRUISE = "https://www.eventbrite.com/e/portland-new-years-eve-party-cruise-2027-on-the-boardwalk-tickets-1985354789620"
+S_BEAR = "https://www.eventbrite.com/e/bearracuda-portland-nye-2027-tickets-2004864781531"
+S_HITM = "https://www.eventbrite.com/e/new-years-eve-party-w-hit-machine-2027-tickets-2004615864012"
+S_DARCELLE = "https://erp.darcellexv.com/events/tag/dragshow/"
+LANSU = "Lan Su Chinese Garden, 239 NW Everett St, Portland, OR 97209"
+SKYVIEW = "Skyview Concert Hall, 1300 NW 139th St, Vancouver, WA 98685"
+ALBERTAROSE = "Alberta Rose Theatre, 3000 NE Alberta St, Portland, OR 97211"
+CASTAWAY = "Castaway Portland, 1900 NW 18th Ave, Portland, OR 97209"
 LINCOLN = "Lincoln Performance Hall, 1620 SW Park Ave, Portland, OR"
 MARRIOTT = "Portland Marriott Downtown Waterfront, 1401 SW Naito Pkwy, Portland, OR 97201"
 ETP = "Experience Theatre Project, 18850 SW Alexander St, Aloha, OR"
@@ -292,6 +315,35 @@ E = [
     ("2026-12-31", "Thu", "20:00", None, "New Year's Eve Bash at Kennedy School", "McMenamins Kennedy School, 5736 NE 33rd Ave, Portland, OR 97211", "$30. End time not listed. From the PDX Events listing; the McMenamins page could not be checked.", S_PDXE_NYE),
     ("2026-12-31", "Thu", "10:30", None, "Noon Year's Eve Party at Kenton Library", "Kenton Library, Portland, OR", "Free. End time not listed. From the PDX Events listing; the library page could not be checked.", S_PDXE_NYE),
     ("2026-12-31", "Thu", "11:15", None, "Noon Year's Eve Party / Fiesta de Año Nuevo at Rockwood Library", "Rockwood Library, Portland, OR", "Free. End time not listed. From the PDX Events listing; the library page could not be checked.", S_PDXE_NYE),
+    ("2026-12-17", "Thu", "16:00", "19:00", "Reindeer in Rockwood", "Rockwood Market Hall, 458 SE 185th Ave, Portland, OR 97233", "Free. Santa's reindeer, treats and crafts. Runs alongside the Rockwood Community Market.", S_REINDEER),
+    ("2026-12-17", "Thu", "19:00", None, "Sandy Holiday Band Concert", "Sandy High School, 37400 Bell St, Sandy, OR", "Free; donations welcome. Bake sale. End time not listed.", S_ESTACADA),
+    ("2026-12-17", "Thu", "17:30", "22:00", "Holidays in the Hills drive-through lights", "Washougal MX Park, Washougal, WA", "Thursday-Sunday through Dec 20, then nightly Dec 21-24, 5:30-10 PM. $20 per vehicle plus fees. Santa Dec 19, 6-9 PM. May close for unsafe weather.", S_HILLS),
+    ("2026-12-17", "Thu", "14:30", None, "Laser Holiday Magic at OMSI", "Kendall Planetarium at OMSI, 1945 SE Water Ave, Portland, OR 97214", "OMSI lists shows daily in December at 2:30 and 4:30 PM. EverOut lists Tuesday-Sunday through Dec 31, so check Mondays and holidays. End time not listed.", S_OMSI),
+    ("2026-12-18", "Fri", "17:00", "19:00", "Anything But Christmas Trees Party", LANSU, "Special tickets required. Also Dec 19. The tree showcase itself is open daily through Dec 30.", S_LANSU),
+    ("2026-12-19", "Sat", "17:00", "19:00", "Anything But Christmas Trees Party", LANSU, "Special tickets required.", S_LANSU),
+    ("2026-12-19", "Sat", "11:00", "14:00", "Meet Asian Santa at Lan Su", LANSU, "Free with garden admission. Donations encouraged.", S_LANSU),
+    ("2026-12-20", "Sun", "17:00", "19:00", "Sensory Night: Anything But Christmas Trees Party", LANSU, "Special tickets required.", S_LANSU),
+    ("2026-12-18", "Fri", "18:00", "20:00", "Fort Vancouver Nutcracker, sensory-friendly (Columbia Dance)", SKYVIEW, "$24-$29. Also Dec 19 and 20 at 1 and 5 PM.", S_CDNUT),
+    ("2026-12-19", "Sat", "13:00", None, "Fort Vancouver Nutcracker (Columbia Dance)", SKYVIEW, "$24-$29. End time not listed.", S_CDNUT),
+    ("2026-12-19", "Sat", "17:00", None, "Fort Vancouver Nutcracker (Columbia Dance)", SKYVIEW, "$24-$29. End time not listed.", S_CDNUT),
+    ("2026-12-20", "Sun", "13:00", None, "Fort Vancouver Nutcracker (Columbia Dance)", SKYVIEW, "$24-$29. End time not listed.", S_CDNUT),
+    ("2026-12-20", "Sun", "17:00", None, "Fort Vancouver Nutcracker (Columbia Dance)", SKYVIEW, "$24-$29. End time not listed.", S_CDNUT),
+    ("2026-12-19", "Sat", "09:15", "18:20", "Santa Fly-In", "Sandy River Airport, 42313 SE Oral Hull Rd, Sandy, OR", "Santa arrives by helicopter at 9:15 AM. Family photos by reservation, $49. The listing gives both 6:20 PM and 7 PM for the end of the day.", S_ESTACADA),
+    ("2026-12-19", "Sat", "12:00", "19:00", "Solstice Fest", "The Hoppy Brewer, 328 N Main Ave, Gresham, OR", "Medieval-themed party.", S_ESTACADA),
+    ("2026-12-19", "Sat", "18:00", None, "Chasing Ebenezer Christmas Show", "Spinella's, 436 N Main Ave, Gresham, OR", "End time not listed.", S_ESTACADA),
+    ("2026-12-20", "Sun", "14:00", "16:00", "White Christmas Sing-A-Long (1954)", "Whitsell Auditorium, Portland Art Museum, 1219 SW Park Ave, Portland, OR 97205", "Presented by PAM CUT.", S_PAM),
+    ("2026-12-20", "Sun", "15:00", None, "Stumptown Soul Holiday Spectacular (early show)", ALBERTAROSE, "11th annual. Doors 2 PM. End time not listed.", S_STUMPSOUL),
+    ("2026-12-20", "Sun", "19:00", None, "Stumptown Soul Holiday Spectacular (late show)", ALBERTAROSE, "11th annual. Doors 6 PM. End time not listed.", S_STUMPSOUL),
+    ("2026-12-20", "Sun", "15:30", "17:30", "Sing Along Messiah", "Westminster Presbyterian Church, 1624 NE Hancock St, Portland, OR 97212", "Free, reservations required. Listed as sold out. Doors 2:30 PM.", S_SINGMESSIAH),
+    ("2026-12-20", "Sun", "17:30", "18:30", "Candlelight: Christmas Carols on Strings", CASTAWAY, "From $64.26 with fees. Doors open 45 minutes before; no late entry. Second show at 7:45 PM.", S_CAROLS),
+    ("2026-12-20", "Sun", "19:45", "20:45", "Candlelight: Christmas Carols on Strings (late show)", CASTAWAY, "From $64.26 with fees. Doors open 45 minutes before; no late entry.", S_CAROLS),
+    ("2026-12-21", "Mon", "19:00", "22:00", "Swedish Winter Solstice Celebration (21+)", "The Showdown, 1195 SE Powell Blvd, Portland, OR 97202", "Nyckelharpa music and dance lessons 7-9 PM, singing circle 9-10 PM. $15.92. Price and age limit from the Portland Mercury: " + S_MERC_YIR, S_SOLSTICE),
+    ("2026-12-23", "Wed", "19:30", None, "Ben Rice's Christmas Guitar Summit", ALBERTAROSE, "Doors 6:30 PM. End time not listed. From an event listing; the theater's page could not be checked.", S_BENRICE),
+    ("2026-12-31", "Thu", "13:00", "24:00", "Native American New Year's Eve Sobriety Powwow", OCC_SCAN, "Free and open to the public. NARA NW's 39th annual. Times are from PDX Parent.", S_POWWOW),
+    ("2026-12-31", "Thu", "21:00", "24:30", "New Year's Eve Party Cruise (21+)", "Portland Spirit, Salmon Springs Dock, 1010 SW Naito Pkwy, Portland, OR 97204", "Check-in begins 9:10 PM. Price not listed.", S_CRUISE),
+    ("2026-12-31", "Thu", "21:00", "27:00", "Bearracuda Portland NYE (21+)", "Bossanova Ballroom, 722 E Burnside St, Portland, OR", "Listed as 9 PM-3 AM; the event description says 2:30 AM.", S_BEAR),
+    ("2026-12-31", "Thu", "21:00", None, "New Year's Eve Party with Hit Machine (21+)", "Ponderosa Lounge & Grill, 10350 N Vancouver Way, Portland, OR", "Balloon drop and toast at midnight. End time not listed, so the entry's end time is a placeholder.", S_HITM),
+    ("2026-12-31", "Thu", None, None, "Darcelle XV New Year's Eve: 60 Years of Glamour (21+)", "Darcelle XV Showplace, 208 NW 3rd Ave, Portland, OR 97209", "$75. The venue's calendar shows a 9 AM start, which looks like an error, so this is an all-day entry. Check the time before going.", S_DARCELLE),
 ]
 
 SHIPS = [
@@ -307,7 +359,7 @@ SHIPS = [
     ("2026-12-15", "Tue", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Milwaukie. Columbia: Gleason to North Portland Harbor."),
     ("2026-12-16", "Wed", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Johns Landing/Fremont Bridge. Columbia: Gleason to Vancouver Waterfront/Hayden Bay."),
     ("2026-12-17", "Thu", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Milwaukie. Columbia: Gleason to I-205/Steamboat Landing/164th Ave, until 8 PM."),
-    ("2026-12-18", "Fri", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Johns Landing/Fremont Bridge. Columbia: Gleason to Lieser Point/Vancouver Waterfront. $5 parking at Gleason. Portland Living on the Cheap lists Washington Shores/Wintler Park for the Columbia fleet; the route here is from the organizer."),
+    ("2026-12-18", "Fri", "19:00", "21:00", RIVERPLACE, "Willamette: RiverPlace to Johns Landing/Fremont Bridge. Columbia: Gleason to Lieser Point/Vancouver Waterfront. $5 parking at Gleason. The Columbia route here is from the organizer's online schedule; the organizer's downloadable schedule says Washington Shores/Wintler Park/I-5 Bridge area instead, so check before choosing a viewing spot. Downloadable schedule: " + S_SHIPS_PDF),
     ("2026-12-19", "Sat", "16:30", "20:00", RIVERPLACE, "Combined fleet: RiverPlace to Lake Oswego."),
     ("2026-12-20", "Sun", "17:00", "19:00", RIVERPLACE, "Combined fleet: RiverPlace to St. Johns Bridge/Cathedral Park."),
 ]
