@@ -3,7 +3,7 @@ import re
 from datetime import date, datetime, timedelta
 
 OUT = "Portland-Holiday-Events-2026.ics"
-DTSTAMP = "20261218T131955Z"
+DTSTAMP = "20261221T131910Z"
 
 MODA = "Moda Center, 1 N Center Ct St, Portland, OR 97227"
 ALADDIN = "Aladdin Theater, 3017 SE Milwaukie Ave, Portland, OR 97202"
@@ -111,6 +111,8 @@ S_BEAR = "https://www.eventbrite.com/e/bearracuda-portland-nye-2027-tickets-2004
 S_HITM = "https://www.eventbrite.com/e/new-years-eve-party-w-hit-machine-2027-tickets-2004615864012"
 S_DARCELLE = "https://erp.darcellexv.com/events/tag/dragshow/"
 S_EYECANDY = "https://www.travelportland.com/event/6aea37b806b776c0f5a26b06/"
+S_TP_NYE = "https://www.travelportland.com/events/new-years-eve-events/"
+S_HOLOCENE = "https://www.holocene.org/events/2026-12-31-new-year-new-diva-nye-disco-spa"
 LANSU = "Lan Su Chinese Garden, 239 NW Everett St, Portland, OR 97209"
 SKYVIEW = "Skyview Concert Hall, 1300 NW 139th St, Vancouver, WA 98685"
 ALBERTAROSE = "Alberta Rose Theatre, 3000 NE Alberta St, Portland, OR 97211"
@@ -345,6 +347,7 @@ E = [
     ("2026-12-31", "Thu", "21:00", "27:00", "Bearracuda Portland NYE (21+)", "Bossanova Ballroom, 722 E Burnside St, Portland, OR", "Listed as 9 PM-3 AM; the event description says 2:30 AM.", S_BEAR),
     ("2026-12-31", "Thu", "21:00", None, "New Year's Eve Party with Hit Machine (21+)", "Ponderosa Lounge & Grill, 10350 N Vancouver Way, Portland, OR", "Balloon drop and toast at midnight. End time not listed, so the entry's end time is a placeholder.", S_HITM),
     ("2026-12-31", "Thu", "20:00", "24:00", "Eye Candy New Year's Eve: Dueling Piano Show", "Barrel Room, 120 NW Couch St, Portland, OR 97209", "From $39.11. Dueling pianos 8 PM-midnight; champagne toast included with entry.", S_EYECANDY),
+    ("2026-12-31", "Thu", None, None, "New Year, New Diva NYE Disco Spa at Holocene", "Holocene, Portland, OR", "Listed in Travel Portland's New Year's Eve guide (" + S_TP_NYE + "). The Holocene event page could not be checked, so time, price and age limit are unknown. " + NO_TIME, S_HOLOCENE),
     ("2026-12-31", "Thu", None, None, "Darcelle XV New Year's Eve: 60 Years of Glamour (21+)", "Darcelle XV Showplace, 208 NW 3rd Ave, Portland, OR 97209", "$75. The venue's calendar shows a 9 AM start, which looks like an error, so this is an all-day entry. Check the time before going.", S_DARCELLE),
 ]
 
